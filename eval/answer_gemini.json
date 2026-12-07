@@ -47,8 +47,8 @@
     "backend": "gemini-3.6-flash"
   },
   {
-    "n_citations": 0,
-    "n_citations_grounded": 0,
+    "n_citations": 2,
+    "n_citations_grounded": 2,
     "id": "q003",
     "question": "How do I add a new correction for processing?",
     "category": "process",
@@ -57,16 +57,16 @@
       "corrections/README.md"
     ],
     "retrieved": [
-      "extra_docs/corrections/README.md:28",
-      "extra_docs/corrections/README.md:86",
-      "extra_docs/corrections/README.md:86",
-      "extra_docs/corrections/README.md:86",
-      "extra_docs/corrections/README.md:86",
-      "extra_docs/corrections/README.md:12",
       "straxen/straxen/plugins/events/corrected_areas.py:199",
-      "straxen/straxen/plugins/events/corrected_areas.py:76"
+      "straxen/straxen/plugins/events/corrected_areas.py:76",
+      "strax/docs/source/developer/corrections.rst:4",
+      "straxen/straxen/plugins/events/corrected_areas.py:277",
+      "xedocs/xedocs/schemas/corrections/base_corrections.py:75",
+      "xedocs/xedocs/schemas/corrections/base_references.py:38",
+      "xedocs/xedocs/schemas/corrections/base_references.py:11",
+      "straxen/straxen/plugins/afterpulses/afterpulse_processing.py:374"
     ],
-    "answer": "<<ERROR: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}>>",
+    "answer": "The provided excerpts do not contain instructions or a procedure for how to add a new correction for processing. They only provide a high-level overview of how corrections are stored as MongoDB collections using a `pandas.DataFrame()` format [strax/docs/source/developer/corrections.rst:4-13] and how existing plugins handle specific corrections like `se_gain` [straxen/straxen/plugins/events/corrected_areas.py:76-82].\n\nWhat is missing is the implementation guide or step-by-step workflow for defining new correction schemas, uploading them to MongoDB/xedocs, or registering them for use in plugin URLConfigs. You may want to check the full developer documentation in `straxen` or `xedocs` regarding adding new corrections and schemas.",
     "retriever": "dense",
     "backend": "gemini-3.6-flash"
   },
@@ -143,8 +143,8 @@
     "backend": "gemini-3.6-flash"
   },
   {
-    "n_citations": 0,
-    "n_citations_grounded": 0,
+    "n_citations": 8,
+    "n_citations_grounded": 8,
     "id": "q007",
     "question": "How does the event building work?",
     "category": "process",
@@ -162,7 +162,7 @@
       "straxen/straxen/plugins/events_nv/events_nv.py:53",
       "straxen/straxen/holoviews_utils.py:397"
     ],
-    "answer": "<<ERROR: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}>>",
+    "answer": "TPC event building and Veto event building are handled by specific plugins in `straxen`:\n\n### TPC Events\nTPC event building is defined by the `Events` plugin [straxen/straxen/plugins/events/events.py:9-174]. \n* An event is defined by peak(s) in a fixed range of time around a peak that satisfies certain triggering conditions:\n  1. The triggering peak must have a certain minimum area (`trigger_min_area`) [straxen/straxen/plugins/events/events.py:9-174].\n  2. The triggering peak must have less than `trigger_max_proximity` [straxen/straxen/plugins/events/events.py:9-174].\n* The feature used as the event building criterion is configured via `trigger_feature` (defaulting to `\"proximity_score\"`) [straxen/straxen/plugins/events/events.py:51-55].\n* The `Events` plugin relies on inputs from `peak_basics` and `peak_proximity` [straxen/straxen/plugins/events/events.py:9-174]. \n* The time range defining an event gets chopped at chunk boundaries [straxen/straxen/plugins/events/events.py:9-174].\n\n### Veto Events\n* **Neutron Veto (`nVETOEvents`)**: Computes event boundaries by passing `hitlets_nv` to `find_veto_events` along with parameters `event_min_hits_nv`, `event_resolving_time_nv`, and `event_left_extension_nv` [straxen/straxen/plugins/events_nv/events_nv.py:53-73]. If hitlets are found in an event, `compute_nveto_event_properties` calculates basic event properties such as area, hit count, contributing PMTs, min/max time gaps between hitlets, center time, center time spread, and per-channel area [straxen/straxen/plugins/events_nv/events_nv.py:53-73, straxen/straxen/plugins/events_nv/events_nv.py:109-149].\n* **Muon Veto (`muVETOEvents`)**: Inherits from `nVETOEvents` to compute veto event boundaries from `hitlets_mv` using configuration options `event_left_extension_mv`, `event_resolving_time_mv`, and `event_min_hits_mv` [straxen/straxen/plugins/events_mv/events_mv.py:10-58].",
     "retriever": "dense",
     "backend": "gemini-3.6-flash"
   },
@@ -283,8 +283,8 @@
     "backend": "gemini-3.6-flash"
   },
   {
-    "n_citations": 0,
-    "n_citations_grounded": 0,
+    "n_citations": 4,
+    "n_citations_grounded": 4,
     "id": "q013",
     "question": "Is there a way to analyze the data interactively?",
     "category": "usage",
@@ -302,13 +302,13 @@
       "straxen/notebooks/tutorials/Open_data.ipynb:42",
       "xedocs/docs/advanced_usage.rst:91"
     ],
-    "answer": "<<ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 17.859931843s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.6-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '17s'}]}}>>",
+    "answer": "Yes, you can query data interactively using time widgets provided in `straxen` [straxen/notebooks/tutorials/ScadaInterfaceExample.ipynb:21-21]. This allows you to render interactive widgets to select time ranges without directly working with nanosecond Unix timestamps [straxen/notebooks/tutorials/ScadaInterfaceExample.ipynb:21-21].\n\nTo initialize and render the widgets:\n\n```python\ntw = straxen.TimeWidgets()\ntw.create_widgets()\n```\n\n[straxen/notebooks/tutorials/ScadaInterfaceExample.ipynb:21-21]\n\nAfter selecting a time range in the widget, you can extract the start and end times using:\n\n```python\nstart, end = tw.get_start_end()\nprint(start, end)\n```\n\n[straxen/notebooks/tutorials/ScadaInterfaceExample.ipynb:21-21]\n\n---\n\n*Note: The provided excerpts do not describe a full interactive analysis suite beyond these interactive time widgets for querying SCADA data. You may want to look at the broader `straxen` tutorial notebooks or documentation for general interactive analysis workflows.*",
     "retriever": "dense",
     "backend": "gemini-3.6-flash"
   },
   {
-    "n_citations": 0,
-    "n_citations_grounded": 0,
+    "n_citations": 3,
+    "n_citations_grounded": 3,
     "id": "q014",
     "question": "How do I check the detector conditions during a given time?",
     "category": "usage",
@@ -326,7 +326,7 @@
       "straxen/straxen/plugins/raw_records_coin_nv/nveto_recorder.py:458",
       "xedocs/notebooks/basics.ipynb:5"
     ],
-    "answer": "<<ERROR: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}>>",
+    "answer": "The provided excerpts do not contain the full instructions or public API calls for querying detector conditions during a given time. What is missing is the documentation for the high-level querying functions in `straxen` (such as `get_scada_values`) or `xedocs` time-dependent condition schemas.\n\nThe excerpts only show a helper method `_get_and_check_start_end` from `SCADAInterface`, which processes and validates time ranges when querying slow control data [straxen/straxen/scada.py:198-272]. According to this internal helper:\n- Time ranges can be specified either using a `run_id` (or list/tuple of `run_id`s) with a configured `context`, or directly using explicit `start` and `end` UTC Unix timestamps in nanoseconds [straxen/straxen/scada.py:198-272].\n- Times must be 19-digit nanosecond Unix timestamps and cannot be set in the future or older than 5 years [straxen/straxen/scada.py:198-272].\n\nFor complete instructions on checking detector conditions, you should consult the `straxen.scada` module documentation or the `xedocs` documentation for time-dependent schemas.",
     "retriever": "dense",
     "backend": "gemini-3.6-flash"
   },
@@ -380,8 +380,8 @@
     "backend": "gemini-3.6-flash"
   },
   {
-    "n_citations": 0,
-    "n_citations_grounded": 0,
+    "n_citations": 12,
+    "n_citations_grounded": 12,
     "id": "q017",
     "question": "What is the procedure for adding new functionality to strax?",
     "category": "process",
@@ -399,13 +399,13 @@
       "strax/docs/source/developer/release.rst:1",
       "straxen/straxen/scripts/straxer.py:14"
     ],
-    "answer": "<<ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 23.107093144s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '23s'}]}}>>",
+    "answer": "To automatically register extensions when `straxen` is imported, you can use Python entry points by adding an `entry_points` dictionary to your package's `setup.py` or configuring `pyproject.toml` [straxen/docs/source/extending_straxen.rst:1-32]. \n\nFor example, in `setup.py`:\n```python\nentry_points={\n    'straxen': [\n        '_ = my_package.my_module:register_my_plugin',\n    ],\n}\n```\n[straxen/docs/source/extending_straxen.rst:1-32]\n\nOr in `pyproject.toml`:\n```toml\n[tool.poetry.plugins.\"straxen\"]\n\"_\" = \"my_package.my_module:register_my_plugin\"\n```\n[straxen/docs/source/extending_straxen.rst:1-32]\n\nAdditionally, new `URLConfig` protocols can be added using the `@URLConfig.register` decorator [straxen/docs/source/url_configs.rst:116-158]:\n```python\n@URLConfig.register('format')\ndef format_arg(arg: str, **kwargs):\n    \"\"\"apply pythons builtin format function to a string\"\"\"\n    return arg.format(**kwargs)\n```\n[straxen/docs/source/url_configs.rst:116-158]\n\nIf you are referring to the formal developer release procedure for updating `strax` itself, the steps are:\n1. Update personal fork & local master to AxFoundation fork [strax/docs/source/developer/release.rst:1-9].\n2. Edit and commit `HISTORY.md` [strax/docs/source/developer/release.rst:1-9].\n3. Run `bumpversion patch` (or minor/major, as appropriate) [strax/docs/source/developer/release.rst:1-9].\n4. Push to personal and AxFoundation fork, with `--tags` [strax/docs/source/developer/release.rst:1-9].\n5. Fast-forward and push `AxFoundation/stable` [strax/docs/source/developer/release.rst:1-9].\n6. Add release info on the release page of the GitHub website [strax/docs/source/developer/release.rst:1-9].\n\nThe excerpts do not contain details on creating custom plugin classes or mini-analyses. For those topics, refer to the plugin development section of the strax documentation (`advanced/plugin_dev`) [strax/docs/source/index.rst:2-69].",
     "retriever": "dense",
     "backend": "gemini-3.6-flash"
   },
   {
-    "n_citations": 0,
-    "n_citations_grounded": 0,
+    "n_citations": 6,
+    "n_citations_grounded": 6,
     "id": "q018",
     "question": "What are the different kinds of plugins available in strax?",
     "category": "identifier",
@@ -423,13 +423,13 @@
       "strax/strax/plugins/plugin.py:793",
       "strax/strax/plugins/parrallel_source_plugin.py:20"
     ],
-    "answer": "<<ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 6.536404873s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.6-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '6s'}]}}>>",
+    "answer": "The different plugin types in strax are:\n\n* **`Plugin`**: The general type of plugin. It should contain at least `depends_on = <datakind>`, `provides = <datatype>`, `def compute(self, <datakind>)`, and `dtype = <dtype>` or `def infer_dtype(): <>` [strax/docs/source/advanced/plugin_dev.rst:28-38].\n* **`OverlapWindowPlugin`**: Allows a plugin to look for data in adjacent chunks for disjoint intervals (such as peaks or events, but NOT records), assuming inputs are sorted by endtime. Requires defining `get_window_size(self)` to return the chunk extension in nanoseconds [strax/docs/source/advanced/plugin_dev.rst:28-38].\n* **`LoopPlugin`**: Allows looping over a higher `datakind` to find corresponding lower `datakind` data within its time range (e.g., looping over events to get peaks within each event) [strax/docs/source/advanced/plugin_dev.rst:28-38].\n* **`CutPlugin`**: Plugin type where defining `def cut_by(self, <datakind>)` returns a boolean array used to select data [strax/docs/source/advanced/plugin_dev.rst:28-38].\n* **`MergeOnlyPlugin`**: An internal-use plugin type that merges multiple plugins into a new one [strax/docs/source/advanced/plugin_dev.rst:28-38].\n* **`ParallelSourcePlugin`**: An internal-use plugin type to parallelize the processing of low-level plugins [strax/docs/source/advanced/plugin_dev.rst:28-38].",
     "retriever": "dense",
     "backend": "gemini-3.6-flash"
   },
   {
-    "n_citations": 0,
-    "n_citations_grounded": 0,
+    "n_citations": 5,
+    "n_citations_grounded": 5,
     "id": "q019",
     "question": "How do I use the overlap_indices function?",
     "category": "usage",
@@ -447,13 +447,13 @@
       "rframe/rframe/interfaces/mongo.py:669",
       "strax/strax/plugins/overlap_window_plugin.py:62"
     ],
-    "answer": "<<ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 51.182085138s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '51s'}]}}>>",
+    "answer": "The `overlap_indices` function determines the overlapping index ranges for two integer intervals defined by their start points and lengths, `[a1, a1 + n_a)` and `[b1, b1 + n_b)` [strax/strax/processing/general.py:312-339].\n\n### Usage Details\n- **Arguments**: Pass the starting integer and interval length for both intervals as `(a1, n_a, b1, n_b)` [strax/strax/processing/general.py:312-339].\n- **Return Value**: It returns two tuples of indices `(a_start, a_end)` and `(b_start, b_end)` corresponding to the slice ranges within interval A and interval B that overlap [strax/strax/processing/general.py:312-339].\n- **Exceptions**: Raises a `ValueError` if either interval length `n_a` or `n_b` is negative (`< 0`) [strax/strax/processing/general.py:312-339].\n- **Non-overlapping or Zero-length Cases**: Returns `(0, 0), (0, 0)` if either interval length is `0`, or if interval B lies completely to the left or right of interval A [strax/strax/processing/general.py:312-339].\n\nThe provided excerpts do not include an example of calling this function.",
     "retriever": "dense",
     "backend": "gemini-3.6-flash"
   },
   {
-    "n_citations": 0,
-    "n_citations_grounded": 0,
+    "n_citations": 13,
+    "n_citations_grounded": 13,
     "id": "q020",
     "question": "How does the peak splitting work?",
     "category": "process",
@@ -471,7 +471,7 @@
       "strax/strax/processing/peak_splitting.py:99",
       "strax/strax/processing/peak_splitting.py:74"
     ],
-    "answer": "<<ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 35.853868344s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '35s'}]}}>>",
+    "answer": "Peak splitting is managed by the `PeakSplitter` class hierarchy and the wrapper function `split_peaks` [strax/strax/processing/peak_splitting.py:9-68].\n\n### Implementations\n* **`LocalMinimumSplitter`**: Used when `algorithm=\"local_minimum\"` (the default in `split_peaks`) [strax/strax/processing/peak_splitting.py:9-68].\n* **`NaturalBreaksSplitter`**: Used when `algorithm=\"natural_breaks\"`, which inherits from `PeakSplitter` and splits peaks by minimizing the sum squared difference from the mean [strax/strax/processing/peak_splitting.py:9-68, strax/strax/processing/peak_splitting.py:309-345].\n\n### Mechanism\n\n1. **Invocation and Option Setup**: `split_peaks` instantiates the splitter class and calls its instance [strax/strax/processing/peak_splitting.py:9-68]. The `__call__` method builds argument tuples for `find_split_points`, evaluating user options like `threshold(peaks)` if provided [strax/strax/processing/peak_splitting.py:99-188]. If `records`, `peaks`, or `do_iterations` is 0/empty, the peaks are returned unchanged [strax/strax/processing/peak_splitting.py:99-188].\n\n2. **Finding Split Points (`_split_peaks`)**:\n   * Iterates through peaks; peaks with area strictly less than `min_area` are skipped [strax/strax/processing/peak_splitting.py:195-249].\n   * Passes each peak's waveform data `p[\"data\"][: p[\"length\"]]` to the algorithm's `find_split_points` function [strax/strax/processing/peak_splitting.py:195-249].\n   * If a split point is returned, `is_split` is marked `True`, and a new peak object is generated with updated `time`, `dt`, `channel`, and calculated `length` [strax/strax/processing/peak_splitting.py:195-249].\n   * If `NO_MORE_SPLITS` is returned, `p[\"max_goodness_of_split\"]` is assigned the resulting bonus output [strax/strax/processing/peak_splitting.py:195-249].\n\n3. **Property Recomputation and Recursion**:\n   * If splits occurred (`is_split.sum() != 0`):\n     * For `data_type == \"peaks\"`, waveforms are recalculated using `strax.sum_waveform` and properties via `strax.compute_properties` [strax/strax/processing/peak_splitting.py:99-188].\n     * For `data_type == \"hitlets\"`, peaks are sorted by time and updated with `strax.get_hitlets_data` [strax/strax/processing/peak_splitting.py:99-188].\n   * The splitter recurses on the newly generated peaks with `do_iterations - 1` [strax/strax/processing/peak_splitting.py:99-188].\n   * Unsplit original peaks and new split peaks are concatenated and sorted by time [strax/strax/processing/peak_splitting.py:99-188].",
     "retriever": "dense",
     "backend": "gemini-3.6-flash"
   },
@@ -495,7 +495,7 @@
       "straxen/straxen/holoviews/holoviews_pmt_array.py:36",
       "straxen/straxen/holoviews_utils.py:461"
     ],
-    "answer": "<<ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 20.497591482s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '20s'}]}}>>",
+    "answer": "<<ERROR: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}>>",
     "retriever": "dense",
     "backend": "gemini-3.6-flash"
   },
@@ -525,8 +525,8 @@
     "backend": "gemini-3.6-flash"
   },
   {
-    "n_citations": 0,
-    "n_citations_grounded": 0,
+    "n_citations": 4,
+    "n_citations_grounded": 4,
     "id": "q023",
     "question": "What storage backends are available in strax and what can they store?",
     "category": "identifier",
@@ -544,13 +544,13 @@
       "strax/strax/storage/common.py:667",
       "strax/strax/storage/common.py:150"
     ],
-    "answer": "<<ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 43.727021923s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '43s'}]}}>>",
+    "answer": "The excerpts do not list the concrete `StorageBackend` implementations available in `strax` or detail what each specific backend can store. \n\nFrom the provided excerpts, `StorageBackend` is a base class representing a storage backend for strax data [strax/strax/storage/common.py:472-707]. Its role is to load pieces of data described by backend-specific keys (such as directory names) and create instances of `Saver` [strax/strax/storage/common.py:472-707] [strax/docs/source/developer/storage.rst:4-18]. The documentation mentions as general examples backends retrieving data from local disks or remotely via SSH or other transfer systems [strax/docs/source/developer/storage.rst:4-18].\n\nTo find the full list of available concrete storage backend classes and their specific storage capabilities, you should look at the implementation modules inside `strax/storage/` in the strax repository or consult the storage developer documentation.",
     "retriever": "dense",
     "backend": "gemini-3.6-flash"
   },
   {
-    "n_citations": 0,
-    "n_citations_grounded": 0,
+    "n_citations": 3,
+    "n_citations_grounded": 3,
     "id": "q024",
     "question": "What backends are available in xedocs?",
     "category": "identifier",
@@ -570,13 +570,13 @@
       "xedocs/xedocs/xedocs.py:179",
       "xedocs/notebooks/basics.ipynb:16"
     ],
-    "answer": "<<ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 28.358601928s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '28s'}]}}>>",
+    "answer": "The excerpts state that xedocs can access corrections and data from sources such as:\n* \"bodega\" (referred to as 'detector numbers') [xedocs/notebooks/Accessing_and_inserting_data.ipynb:6-6]\n* The xedocs online database [xedocs/notebooks/Accessing_and_inserting_data.ipynb:6-6, xedocs/README.rst:2-7]\n* Custom/user-defined sources (\"your own\") [xedocs/notebooks/Accessing_and_inserting_data.ipynb:6-6]\n* Resources via straxen URL-style lookup [xedocs/README.rst:2-7]\n\nThe excerpts do not provide a complete list or explicit technical specifications of all supported storage backends in `xedocs` or its underlying `rframe` framework. You may want to check the `rframe` documentation or `xedocs` backend implementation modules for a comprehensive list.",
     "retriever": "dense",
     "backend": "gemini-3.6-flash"
   },
   {
-    "n_citations": 0,
-    "n_citations_grounded": 0,
+    "n_citations": 3,
+    "n_citations_grounded": 3,
     "id": "q025",
     "question": "What is the difference between data kinds and data type in strax?",
     "category": "identifier",
@@ -594,13 +594,13 @@
       "strax/docs/source/advanced/plugin_dev.rst:28",
       "strax/strax/context.py:649"
     ],
-    "answer": "<<ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 13.007337547s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '13s'}]}}>>",
+    "answer": "In strax, the difference between a **data type** and a **data kind** is as follows:\n\n* **Data type**: All data in strax lives in data types (such as `raw_records` or `peak_basics`), where each data type has a fixed numpy datatype [strax/docs/source/advanced/chunking.rst:4-10]. A specific type of dataframe is also referred to as a data type [straxen/notebooks/tutorials/strax_demo.ipynb:14-14].\n* **Data kind**: If a single row of two different data types refers to the same physical or logical entity\u2014such as an event or a peak\u2014those data types share the same `data_kind` [strax/docs/source/advanced/chunking.rst:4-10].",
     "retriever": "dense",
     "backend": "gemini-3.6-flash"
   },
   {
-    "n_citations": 0,
-    "n_citations_grounded": 0,
+    "n_citations": 7,
+    "n_citations_grounded": 7,
     "id": "q026",
     "question": "What does 'Cannot write to zipfiles' mean?",
     "category": "error",
@@ -618,13 +618,13 @@
       "strax/strax/storage/zipfiles.py:27",
       "strax/strax/storage/zipfiles.py:84"
     ],
-    "answer": "<<ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 57.694457865s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.6-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '57s'}]}}>>",
+    "answer": "In `ZipDirectory` and `ZipFileBackend`, zip files cannot be written directly because doing so would result in concurrency issues [strax/strax/storage/zipfiles.py:14-99]. Instead, these zip files are created by zipping output generated from `FileSystemBackend` [strax/strax/storage/zipfiles.py:14-99].\n\nConsequently, zip file storage is strictly read-only:\n\n- Initializing `ZipDirectory` with `readonly=False` is unsupported and raises a `NotImplementedError` [strax/strax/storage/zipfiles.py:27-34].\n- The write and modification methods `_set_write_complete` [strax/strax/storage/zipfiles.py:69-70], `write_run_metadata` [strax/strax/storage/zipfiles.py:63-64], and `remove` [strax/strax/storage/zipfiles.py:66-67] on `ZipDirectory`, as well as `saver` on `ZipFileBackend` [strax/strax/storage/zipfiles.py:117-118], are abstract interface methods that raise `NotImplementedError(\"Zipfiles cannot write\")` rather than being callable functions to execute write operations.",
     "retriever": "dense",
     "backend": "gemini-3.6-flash"
   },
   {
-    "n_citations": 0,
-    "n_citations_grounded": 0,
+    "n_citations": 1,
+    "n_citations_grounded": 1,
     "id": "q027",
     "question": "I get a DataNotAvailable error when loading peaks, why am I getting this error?",
     "category": "error",
@@ -643,7 +643,7 @@
       "strax/strax/testutils.py:188",
       "straxen/straxen/plugins/peaks/peak_proximity.py:32"
     ],
-    "answer": "<<ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 42.365662288s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '42s'}]}}>>",
+    "answer": "`DataNotAvailable` is an exception raised when requested data is not available [strax/strax/storage/common.py:101-104].\n\nThe provided excerpts do not contain specific details explaining the exact conditions under which peak loading fails with this error or how to resolve it. You may want to check your storage frontends and context storage configuration to ensure the requested peak data or its required dependencies have been processed and saved.",
     "retriever": "dense",
     "backend": "gemini-3.6-flash"
   },
@@ -667,13 +667,13 @@
       "strax/strax/context.py:430",
       "straxen/straxen/scripts/bootstrax.py:2105"
     ],
-    "answer": "<<ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 27.063294917s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '27s'}]}}>>",
+    "answer": "The provided excerpts do not contain any information about the error `'Cannot patch {k}: not in registry'`. \n\nThey are missing the code or documentation handling context configuration patching, option setting, or plugin registry patching where this specific error message is defined and raised. You might want to look in the `strax` or `straxen` context handling code (such as `Context.set_config` or plugin patching utilities) or open an issue/search the repository codebase for `\"Cannot patch\"`.",
     "retriever": "dense",
     "backend": "gemini-3.6-flash"
   },
   {
-    "n_citations": 0,
-    "n_citations_grounded": 0,
+    "n_citations": 2,
+    "n_citations_grounded": 2,
     "id": "q029",
     "question": "How do I write my own plugin that depends on events?",
     "category": "abstract",
@@ -691,13 +691,13 @@
       "straxen/straxen/plugins/events/event_position_uncertainty.py:137",
       "straxen/straxen/plugins/events_mv/events_mv.py:10"
     ],
-    "answer": "<<ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 11.781939956s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '11s'}]}}>>",
+    "answer": "The provided excerpts do not contain instructions or a guide on how to write a custom plugin that depends on events. They only contain specific existing plugin implementations such as `EventAreaPerChannel` [straxen/straxen/plugins/events/event_area_per_channel.py:9-70] and `EventInfo` [straxen/straxen/plugins/events/event_info.py:9-37]. \n\nTo learn how to write custom plugins, you should look at the official `strax` and `straxen` documentation or repository tutorials on plugin development.",
     "retriever": "dense",
     "backend": "gemini-3.6-flash"
   },
   {
-    "n_citations": 0,
-    "n_citations_grounded": 0,
+    "n_citations": 3,
+    "n_citations_grounded": 3,
     "id": "q030",
     "question": "What methods do I have to implement when subclassing strax.Plugin?",
     "category": "abstract",
@@ -715,13 +715,13 @@
       "strax/strax/plugins/plugin.py:363",
       "strax/strax/plugins/parrallel_source_plugin.py:20"
     ],
-    "answer": "<<ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 56.45377687s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '56s'}]}}>>",
+    "answer": "The provided excerpts do not specify which methods are strictly required to be implemented when subclassing `strax.Plugin`. \n\nThe excerpts only mention:\n* `compute(self, **kwargs)` as a method containing computation, which can also be inherited or overwritten by child plugins [strax/docs/source/advanced/plugin_dev.rst:181-233], [strax/strax/plugins/plugin.py:49-814].\n* `setup(self)` as an optional hook called during initialization if a plugin needs to perform setup tasks [strax/strax/plugins/plugin.py:284-286].\n\nTo find the complete requirements for defining a new plugin subclass, you should check the rest of the plugin development documentation (`docs/source/advanced/plugin_dev.rst`) or the base `strax.Plugin` class definition in `strax/plugins/plugin.py`.",
     "retriever": "dense",
     "backend": "gemini-3.6-flash"
   },
   {
-    "n_citations": 0,
-    "n_citations_grounded": 0,
+    "n_citations": 1,
+    "n_citations_grounded": 1,
     "id": "q031",
     "question": "What is the difference between straxen and strax?",
     "category": "identifier",
@@ -740,13 +740,13 @@
       "strax/docs/source/developer/storage.rst:20",
       "straxen/docs/source/scripts.rst:183"
     ],
-    "answer": "<<ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 41.175695912s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '41s'}]}}>>",
+    "answer": "**Strax** is a generic analysis framework for pulse-only digitization data specialized for live data processing [strax/docs/source/index.rst:2-69]. It provides the core data-processing engine, plugin system, and storage handling [strax/docs/source/index.rst:2-69, strax/strax/plugins/plugin.py:1-1, strax/docs/source/developer/storage.rst:20-35].\n\n**Straxen** is the analysis framework built on top of the generic strax framework, containing the specific configurations, contexts, and algorithms for analyzing XENON1T and XENONnT data [strax/docs/source/index.rst:2-69, straxen/docs/source/index.rst:2-78].",
     "retriever": "dense",
     "backend": "gemini-3.6-flash"
   },
   {
-    "n_citations": 0,
-    "n_citations_grounded": 0,
+    "n_citations": 8,
+    "n_citations_grounded": 8,
     "id": "q032",
     "question": "How do I use DataSelectionHist?",
     "category": "deprecation",
@@ -764,13 +764,13 @@
       "rframe/rframe/interfaces/tinydb.py:59",
       "straxen/notebooks/tutorials/EventDisplayInteractive.ipynb:59"
     ],
-    "answer": "<<ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 25.914786512s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '25s'}]}}>>",
+    "answer": "Warning: `DataSelectionHist` is deprecated and raises a `NotImplementedError` because it does not work with the latest Bokeh version [straxen/straxen/analyses/bokeh_waveform_plot.py:989-1009]. \n\nIf using a compatible environment, `DataSelectionHist` currently works only in Jupyter Notebook and not JupyterLab [straxen/notebooks/tutorials/EventDisplayInteractive.ipynb:59-59]. \n\nTo use it:\n1. Import `DataSelectionHist` from `straxen.analyses.bokeh_waveform_plot` [straxen/notebooks/tutorials/EventDisplayInteractive.ipynb:59-59].\n2. Initialize the object, passing the instance variable name as a string for the first argument so that the JavaScript callback for data selection functions properly [straxen/notebooks/tutorials/EventDisplayInteractive.ipynb:59-59], [straxen/straxen/analyses/bokeh_waveform_plot.py:1126-1134].\n3. Call `histogram2d` to generate the interactive plot [straxen/notebooks/tutorials/EventDisplayInteractive.ipynb:59-59].\n4. Selected items can be retrieved after interaction by calling `get_back_selected_items()` on the instance [straxen/straxen/analyses/bokeh_waveform_plot.py:1126-1134].\n\nExample usage from the documentation [straxen/notebooks/tutorials/EventDisplayInteractive.ipynb:59-59]:\n\n```python\npeaks = st.get_array(run_id, \"peak_basics\", _chunk_number=0)\n```\n\n```python\nfrom straxen.analyses.bokeh_waveform_plot import DataSelectionHist\n```\n\n```python\nds = DataSelectionHist(\"ds\")\n```\n\n```python\nf = ds.histogram2d(\n    peaks,\n    peaks[\"area\"],\n    peaks[\"range_50p_area\"],\n    bins=50,\n    hist_range=((0, 200), (0, 2000)),\n    log_color_scale=True,\n    clim=(10, None),\n    undeflow_color=\"white\",\n)\n```",
     "retriever": "dense",
     "backend": "gemini-3.6-flash"
   },
   {
-    "n_citations": 0,
-    "n_citations_grounded": 0,
+    "n_citations": 2,
+    "n_citations_grounded": 2,
     "id": "q033",
     "question": "What is the difference between peaks and peaklets?",
     "category": "identifier",
@@ -789,13 +789,13 @@
       "straxen/straxen/plugins/peaklets/peaklets.py:400",
       "straxen/straxen/plugins/peaklets/peaklets.py:51"
     ],
-    "answer": "<<ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 10.589357639s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '10s'}]}}>>",
+    "answer": "Peaklets are very aggressively split peaks created so that S1 and S2 signals can be distinguished even when they are close to each other [straxen/straxen/plugins/peaklets/peaklets.py:15-467]. (S2) peaks that are split into too many peaklets are merged later on [straxen/straxen/plugins/peaklets/peaklets.py:15-467].",
     "retriever": "dense",
     "backend": "gemini-3.6-flash"
   },
   {
-    "n_citations": 0,
-    "n_citations_grounded": 0,
+    "n_citations": 5,
+    "n_citations_grounded": 5,
     "id": "q034",
     "question": "When should I use a LoopPlugin instead of a regular Plugin?",
     "category": "identifier",
@@ -813,13 +813,13 @@
       "strax/strax/plugins/exhaust_plugin.py:7",
       "strax/docs/source/advanced/plugin_dev.rst:28"
     ],
-    "answer": "<<ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 55.29756361s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.6-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '55s'}]}}>>",
+    "answer": "You should use a `LoopPlugin` when you need to disguise multi-kind data iteration by looping over a given (higher) datakind and automatically finding the corresponding data of a lower datakind that falls within its time range [strax/strax/plugins/loop_plugin.py:11-122] [strax/docs/source/advanced/plugin_dev.rst:28-38]. \n\nFor example, this is useful when looping over events to retrieve the peaks contained within each event's time range [strax/docs/source/advanced/plugin_dev.rst:28-38]. Instead of defining `compute()`, you implement `compute_loop()` to handle each main item and its sub-items [strax/docs/source/advanced/plugin_dev.rst:28-38] [strax/docs/source/advanced/plugin_dev.rst:120-144].",
     "retriever": "dense",
     "backend": "gemini-3.6-flash"
   },
   {
-    "n_citations": 0,
-    "n_citations_grounded": 0,
+    "n_citations": 2,
+    "n_citations_grounded": 2,
     "id": "q035",
     "question": "What does s2_min_pmts control?",
     "category": "configuration",
@@ -837,13 +837,13 @@
       "straxen/straxen/plugins/merged_s2s/merged_s2s.py:53",
       "straxen/straxen/plugins/merged_s2s/merged_s2s.py:159"
     ],
-    "answer": "<<ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 39.973546489s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '39s'}]}}>>",
+    "answer": "`s2_min_pmts` is a configuration option in `PeakletClassificationVanilla` that controls the minimum number of PMTs contributing to an S2 [straxen/straxen/plugins/peaklets/peaklet_classification_vanilla.py:56-58]. It defaults to 4 [straxen/straxen/plugins/peaklets/peaklet_classification_vanilla.py:56-58].",
     "retriever": "dense",
     "backend": "gemini-3.6-flash"
   },
   {
-    "n_citations": 0,
-    "n_citations_grounded": 0,
+    "n_citations": 5,
+    "n_citations_grounded": 5,
     "id": "q036",
     "question": "What's the default value of s1_min_coincidence?",
     "category": "configuration",
@@ -861,13 +861,13 @@
       "straxen/straxen/plugins/raw_records_coin_nv/nveto_recorder.py:458",
       "straxen/straxen/plugins/raw_records_coin_nv/nveto_recorder.py:424"
     ],
-    "answer": "<<ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 24.591490146s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '24s'}]}}>>",
+    "answer": "The default value of `s1_min_coincidence` is `2` in both the `Events` plugin [straxen/straxen/plugins/events/events.py:95-97] and the `PeakletClassificationVanilla` plugin [straxen/straxen/plugins/peaklets/peaklet_classification_vanilla.py:52-54].\n\nSimilarly, the related `event_s1_min_coincidence` option defaults to `2` in both `Events` [straxen/straxen/plugins/events/events.py:86-93] and `EventBasicsVanilla` [straxen/straxen/plugins/events/event_basics_vanilla.py:50-57].\n\nNote that in a tutorial notebook example, the context default for `s1_min_coincidence` is described as `3` [straxen/notebooks/tutorials/strax_demo.ipynb:45-45].",
     "retriever": "dense",
     "backend": "gemini-3.6-flash"
   },
   {
-    "n_citations": 0,
-    "n_citations_grounded": 0,
+    "n_citations": 6,
+    "n_citations_grounded": 6,
     "id": "q037",
     "question": "How do I cut a new strax release?",
     "category": "process",
@@ -885,13 +885,13 @@
       "straxen/straxen/scripts/straxer.py:124",
       "straxen/straxen/plugins/online_peak_monitor/online_peak_monitor.py:42"
     ],
-    "answer": "<<ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 9.320314352s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.6-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '9s'}]}}>>",
+    "answer": "To cut a new strax release, follow the release procedure:\n\n1. Update your personal fork and local master branch to the AxFoundation fork [strax/docs/source/developer/release.rst:1-9].\n2. Edit and commit `HISTORY.md` [strax/docs/source/developer/release.rst:1-9].\n3. Run `bumpversion patch` (or `minor`/`major`, as appropriate) [strax/docs/source/developer/release.rst:1-9].\n4. Push to both your personal and AxFoundation forks, including tags using `--tags` [strax/docs/source/developer/release.rst:1-9].\n5. Fast-forward and push to `AxFoundation/stable` [strax/docs/source/developer/release.rst:1-9].\n6. Add the release information on the release page of the GitHub website [strax/docs/source/developer/release.rst:1-9].",
     "retriever": "dense",
     "backend": "gemini-3.6-flash"
   },
   {
-    "n_citations": 0,
-    "n_citations_grounded": 0,
+    "n_citations": 1,
+    "n_citations_grounded": 1,
     "id": "q038",
     "question": "How do I cut a new release of straxen?",
     "category": "refusal",
@@ -907,13 +907,13 @@
       "strax/strax/plugins/cut_plugin.py:66",
       "straxen/straxen/scripts/straxer.py:124"
     ],
-    "answer": "<<ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 54.034764683s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '54s'}]}}>>",
+    "answer": "The provided excerpts do not contain instructions or procedures for cutting a release of **straxen**; they only describe the release procedure for **strax** [strax/docs/source/developer/release.rst:1-9]. \n\nTo find the release procedure for `straxen`, you should look in the `straxen` repository documentation (such as its developer docs or release instructions) instead.",
     "retriever": "dense",
     "backend": "gemini-3.6-flash"
   },
   {
-    "n_citations": 0,
-    "n_citations_grounded": 0,
+    "n_citations": 9,
+    "n_citations_grounded": 9,
     "id": "q039",
     "question": "How do I cut a new release?",
     "category": "process",
@@ -931,15 +931,15 @@
       "strax/docs/source/developer/release.rst:1",
       "strax/strax/processing/data_reduction.py:83",
       "strax/strax/plugins/cut_plugin.py:98",
-      "extra_docs/corrections/README.md:86"
+      "straxen/straxen/plugins/records_nv/records_nv.py:31"
     ],
-    "answer": "<<ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 38.732262232s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '38s'}]}}>>",
+    "answer": "The excerpts show release procedures for different packages in the stack:\n\n### `strax` Release Procedure\nFor `strax`, the release procedure is as follows [strax/docs/source/developer/release.rst:1-9]:\n1. Update your personal fork and local master branch to the AxFoundation fork [strax/docs/source/developer/release.rst:1-9].\n2. Edit and commit `HISTORY.md` [strax/docs/source/developer/release.rst:1-9].\n3. Run `bumpversion patch` (or `minor`/`major`, as appropriate) [strax/docs/source/developer/release.rst:1-9].\n4. Push to your personal fork and the AxFoundation fork using `--tags` [strax/docs/source/developer/release.rst:1-9].\n5. Fast-forward and push `AxFoundation/stable` [strax/docs/source/developer/release.rst:1-9].\n6. Add release info on the release page of the GitHub website [strax/docs/source/developer/release.rst:1-9].\n\n### `xedocs` and `rframe` Release Procedure\nFor `xedocs` and `rframe`, package releases to PyPI are executed via the `release` task, which executes `poetry publish` [rframe/tasks.py:172-176], [xedocs/tasks.py:172-176].",
     "retriever": "dense",
     "backend": "gemini-3.6-flash"
   },
   {
-    "n_citations": 0,
-    "n_citations_grounded": 0,
+    "n_citations": 2,
+    "n_citations_grounded": 2,
     "id": "q040",
     "question": "What is an rframe schema?",
     "category": "identifier",
@@ -958,13 +958,13 @@
       "rframe/rframe/utils.py:82",
       "rframe/rframe/rest_server.py:453"
     ],
-    "answer": "<<ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 23.365459303s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '23s'}]}}>>",
+    "answer": "An rframe schema is a Python class that inherits from `rframe.BaseSchema` and is used to query data [xedocs/docs/advanced_usage.rst:5-49]. It defines document indices using `rframe.Index()` (such as versioned documents indexed by experiment, detector, or version) as well as document fields using standard Python type annotations [xedocs/docs/advanced_usage.rst:5-49].",
     "retriever": "dense",
     "backend": "gemini-3.6-flash"
   },
   {
-    "n_citations": 0,
-    "n_citations_grounded": 0,
+    "n_citations": 3,
+    "n_citations_grounded": 3,
     "id": "q041",
     "question": "How does xedocs use rframe's indexing?",
     "category": "identifier",
@@ -987,13 +987,13 @@
       "xedocs/docs/web-playground.ipynb:9",
       "xedocs/xedocs/schemas/base_schemas.py:73"
     ],
-    "answer": "<<ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 8.094872316s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '8s'}]}}>>",
+    "answer": "In xedocs, schema variables are specified as indices by setting them equal to `rframe.Index()` [xedocs/notebooks/Defining_Schemas.ipynb:10-10]. This lets xedocs know that the variable should be treated as an index, making it required whenever new values of that correction are created [xedocs/notebooks/Defining_Schemas.ipynb:10-10].\n\nFor instance, versioned schema classes use `rframe.Index()` to define index fields such as `version: str = rframe.Index(max_length=20)` [xedocs/xedocs/schemas/base_schemas.py:73-76].",
     "retriever": "dense",
     "backend": "gemini-3.6-flash"
   },
   {
-    "n_citations": 0,
-    "n_citations_grounded": 0,
+    "n_citations": 5,
+    "n_citations_grounded": 4,
     "id": "q042",
     "question": "How do I load a tensorflow model in straxen?",
     "category": "process",
@@ -1012,13 +1012,13 @@
       "straxen/straxen/plugins/peaks/peak_s1_positions_cnn.py:17",
       "straxen/docs/source/url_configs.rst:25"
     ],
-    "answer": "<<ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 52.765404285s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '52s'}]}}>>",
+    "answer": "To load a TensorFlow/Keras model in `straxen`, you can use the `open_neural_net` function or load it via a `URLConfig` using the `\"tf\"` protocol descriptor [straxen/straxen/config/protocols.py:95-135, straxen/plugins/peaks/peak_s1_positions_cnn.py:17-33].\n\n### 1. Using `open_neural_net`\nThe function `open_neural_net` loads a Keras model from a specified file path [straxen/straxen/config/protocols.py:95-135]:\n* If `register=True`, it extracts the model archive (`.tar.gz`) to a temporary directory, executes `registration.py` to register custom objects, and loads the resulting `.keras` file with `tf.keras.models.load_model` [straxen/straxen/config/protocols.py:95-135].\n* If `register=False` and the file ends with `.keras`, it loads it directly [straxen/straxen/config/protocols.py:95-135]. If it does not end with `.keras`, it copies it to a temporary directory with a `.keras` extension before loading [straxen/straxen/config/protocols.py:95-135].\n\n### 2. Using `URLConfig` with the `tf://` Protocol Descriptor\nModels can be configured in plugins using `straxen.URLConfig` with the `\"tf\"` protocol [straxen/plugins/peaks/peak_s1_positions_cnn.py:17-33, straxen/docs/source/url_configs.rst:116-158].\n\nExample usage quoted from plugin configuration [straxen/plugins/peaks/peak_s1_positions_cnn.py:17-33]:\n\n```python\ntf_model_s1_cnn = straxen.URLConfig(\n        default=(\n            \"tf://\"\n            \"resource://\"\n            \"xedocs://posrec_models\"\n            \"?version=ONLINE\"\n            \"&run_id=plugin.run_id\"\n            \"&kind=s1_cnn\"\n            \"&fmt=abs_path\"\n            \"&attr=value\"\n        ),\n        help=(\n            's1 position 3d reconstruction cnn model. Should be opened using the \"tf\" descriptor. '\n            'Set to \"None\" to skip computation'\n        ),\n        cache=3,\n    )\n```",
     "retriever": "dense",
     "backend": "gemini-3.6-flash"
   },
   {
-    "n_citations": 0,
-    "n_citations_grounded": 0,
+    "n_citations": 5,
+    "n_citations_grounded": 5,
     "id": "q043",
     "question": "What do I need to implement to write my own rframe schema?",
     "category": "abstract",
@@ -1036,13 +1036,13 @@
       "rframe/rframe/data_accessor.py:28",
       "rframe/rframe/schema.py:36"
     ],
-    "answer": "<<ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 37.377036474s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '37s'}]}}>>",
+    "answer": "To write your own `rframe` schema, you must define a Python class that inherits from `rframe.BaseSchema` [xedocs/docs/advanced_usage.rst:5-49]. \n\nIn your class, you define:\n1. Index fields assigned to `rframe.Index()` [xedocs/docs/advanced_usage.rst:5-49].\n2. Document data fields using standard Python type annotations [xedocs/docs/advanced_usage.rst:5-49].\n3. Optional hook methods, such as `pre_insert(self, db)`, to add custom logic before inserting data. Calling `super().pre_insert(db)` checks whether documents already exist at that index and raises an error if so [xedocs/docs/advanced_usage.rst:5-49].\n\nHere is the example schema definition provided in the documentation [xedocs/docs/advanced_usage.rst:5-49]:\n\n```python\nimport rframe\nfrom typing import Literal\n\nclass ExampleSchema(rframe.BaseSchema):\n    _ALIAS = 'simple_dataframe'\n\n    # The simplest index, matches on exact value. \n    # This is how we define a versioned document without \n    # time dependence\n    experiment: Literal['1t', 'nt'] = rframe.Index()\n    detector: Literal['tpc', 'nveto','muveto'] = rframe.Index()\n    version: str = rframe.Index()\n\n    # we can define as many fields as we like, each with its own type\n    # defined using standard python annotations\n    value: float\n    error: float\n    unit: str\n    creator: str\n\ndef pre_insert(self, db):\n        # the base class implementation checks if any documents already exist at the index \n    # and raises an error if it does\n        super().pre_insert(db)\n        # here you can add any special logic to perform prior to inserts\n```",
     "retriever": "dense",
     "backend": "gemini-3.6-flash"
   },
   {
-    "n_citations": 0,
-    "n_citations_grounded": 0,
+    "n_citations": 5,
+    "n_citations_grounded": 5,
     "id": "q044",
     "question": "What do I need to implement to write my own rframe schema?",
     "category": "abstract",
@@ -1060,13 +1060,13 @@
       "rframe/rframe/data_accessor.py:28",
       "rframe/rframe/schema.py:36"
     ],
-    "answer": "<<ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 21.962227392s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.6-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '21s'}]}}>>",
+    "answer": "To write your own `rframe` schema, you need to create a Python class that inherits from `rframe.BaseSchema` [xedocs/docs/advanced_usage.rst:5-49]. \n\nWithin this subclass, you define your schema fields:\n- Index fields are defined by setting the field equal to `rframe.Index()` [xedocs/docs/advanced_usage.rst:5-49].\n- Data/column fields are defined with their respective types using standard Python type annotations [xedocs/docs/advanced_usage.rst:5-49].\n\nOptionally, you can define an `_ALIAS` attribute string, or override pre/post hook methods like `pre_insert(self, db)` to add custom logic before inserting documents into the database [xedocs/docs/advanced_usage.rst:5-49].\n\n### Example\n\n[xedocs/docs/advanced_usage.rst:5-49]:\n```python\nimport rframe\nfrom typing import Literal\n\nclass ExampleSchema(rframe.BaseSchema):\n    _ALIAS = 'simple_dataframe'\n\n    # The simplest index, matches on exact value. \n    # This is how we define a versioned document without \n    # time dependence\n    experiment: Literal['1t', 'nt'] = rframe.Index()\n    detector: Literal['tpc', 'nveto','muveto'] = rframe.Index()\n    version: str = rframe.Index()\n\n    # we can define as many fields as we like, each with its own type\n    # defined using standard python annotations\n    value: float\n    error: float\n    unit: str\n    creator: str\n\ndef pre_insert(self, db):\n        # the base class implementation checks if any documents already exist at the index \n    # and raises an error if it does\n        super().pre_insert(db)\n        # here you can add any special logic to perform prior to inserts\n```",
     "retriever": "dense",
     "backend": "gemini-3.6-flash"
   },
   {
-    "n_citations": 0,
-    "n_citations_grounded": 0,
+    "n_citations": 1,
+    "n_citations_grounded": 1,
     "id": "q045",
     "question": "I got a runtime error 'Model files blah.something is not found', what is causing this?",
     "category": "error",
@@ -1084,13 +1084,13 @@
       "rframe/rframe/schema.py:40",
       "rframe/rframe/schema.py:36"
     ],
-    "answer": "<<ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 6.617500326s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.6-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '6s'}]}}>>",
+    "answer": "This error is caused when a TensorFlow model file does not exist locally on disk, and the attempt to download it from MongoDB via `utilix.mongo_storage.MongoDownloader().download_single(...)` raises a `utilix.mongo_storage.CouldNotLoadError` [straxen/docs/source/url_configs.rst:25-114].",
     "retriever": "dense",
     "backend": "gemini-3.6-flash"
   },
   {
-    "n_citations": 0,
-    "n_citations_grounded": 0,
+    "n_citations": 1,
+    "n_citations_grounded": 1,
     "id": "q046",
     "question": "I tried to load some cmt data and got an error, why?",
     "category": "error",
@@ -1108,7 +1108,7 @@
       "strax/strax/storage/common.py:485",
       "strax/strax/storage/common.py:122"
     ],
-    "answer": "<<ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 51.250230261s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '51s'}]}}>>",
+    "answer": "The provided excerpts do not contain information about why an error occurred when loading CMT (Correction Management Tool) data or how CMT data is loaded. The excerpts only describe general limitations of CMT (such as single value storage and global versions stored as strings) [xedocs/docs/from_cmt.rst:1-19]. \n\nTo diagnose your specific error, you may want to look at the error traceback, check the CMT/xedocs documentation, or inspect the correction management code in straxen.",
     "retriever": "dense",
     "backend": "gemini-3.6-flash"
   }

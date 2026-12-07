@@ -71,8 +71,8 @@
 
 - id: q008
   question: "How does admix work, what can I do with it?"
-  gold_files: []
-  category: refusal
+  gold_files: ["straxen/docs/source/scripts.rst"]
+  category: identifier
   expect: "This corpus has no information on this and should
            refuse to answer."
          
